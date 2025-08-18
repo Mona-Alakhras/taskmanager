@@ -1,13 +1,39 @@
 <?php
+session_start();
 include "config.php";
+$email = '';
+$password = '';
+if(isset($_POST['email'],$_POST['password'])){
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+}
+
+if($email != '' && $password != ''){
+    $sql = "SELECT * FROM users WHERE email = '$email' AND password = '$password'";
+    $res = mysqli_query($conn, $sql);
+    if(mysqli_num_rows($res) > 0){
+        session_start();
+        $_SESSION['email'] = $email;
+        header("location: dashboard.php");
+    } else {
+        echo "<script>alert('Invalid email or password');</script>";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
+<<<<<<< HEAD
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Task Manager - Login</title>
+=======
 <head>   
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager - Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
+>>>>>>> b12633bce7cead9def9dd0a53304df52418b7283
 </head>
 <!-- login and register page -->
 <body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-purple-50">
@@ -15,7 +41,7 @@ include "config.php";
     <div class="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
   
         <h1 class="text-2xl font-bold text-center">Task Manager</h1>
-        <p class="text-gray-500 text-center mb-6">Organize your team's workflow</p>
+        <p class="text-gray-500 text-center mb-6">Sign in to manage your tasks</p>
 
         <div class="flex justify-evenly mb-6 bg-gray-200 rounded-lg  p-2 ">
             <button id="loginTab"  class=" w-1/2 px-4 py-2 bg-white rounded-lg border border-gray-200  text-blue-600 font-medium border-b-2">Login</button>
@@ -62,6 +88,7 @@ include "config.php";
 
 
             <button class="w-full mt-2 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Create Account</button>
+            <p> Already have an account ? <a href="login.php"> Sign in</a></p>
         </div>
     </div>
     <script src="./assets/login.js"></script>
