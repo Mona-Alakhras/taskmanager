@@ -1,3 +1,19 @@
+<?php
+session_start();
+include '../config.php';
+if(!isset($_SESSION['email']) || $_SESSION['role'] != 'manager'){
+    header('Location: ../login.php'); 
+    exit();
+}
+
+$totalTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM tasks"))['total'] ?? 0;
+$completedTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as completed FROM tasks WHERE status='Completed'"))['completed'] ?? 0;
+$inProgressTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as in_progress FROM tasks WHERE status='In Progress'"))['in_progress'] ?? 0;
+$pendingTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as pending FROM tasks WHERE status='Pending'"))['pending'] ?? 0;
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +57,7 @@
             </div>
             <div>
                 <p  class="text-sm text-gray-500">Total Tasks</p>
-                <p id="totalTasks" class="text-xl font-bold">0</p>
+                <p id="totalTasks" class="text-xl font-bold"><?= $totalTasks ?></p>
             </div>
         </div>
 
@@ -56,7 +72,7 @@
             </div>
             <div>
                 <p  class="text-sm text-gray-500">In Progress</p>
-                <p id="inProgress" class="text-xl font-bold">0</p>
+                <p id="inProgress" class="text-xl font-bold"><?= $inProgressTasks ?></p>
             </div>
         </div>
 
@@ -70,7 +86,7 @@
             </div>
             <div>
                 <p  class="text-sm text-gray-500">Completed</p>
-                <p id="completed" class="text-xl font-bold">0</p>
+                <p id="completed" class="text-xl font-bold"><?= $completedTasks ?></p>
             </div>
         </div>
 
@@ -88,7 +104,8 @@
             </div>
             <div>
                 <p  class="text-sm text-gray-500">Pending</p>
-                <p id="pending" class="text-xl font-bold">0</p>
+                <p id="pending" class="text-xl font-bold"><?= $pendingTasks ?></p>
+
             </div>
         </div>
     </div>
