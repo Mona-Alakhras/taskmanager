@@ -1,39 +1,23 @@
 <?php
-session_start();
-include "config.php";
-$email = '';
-$password = '';
-if(isset($_POST['email'],$_POST['password'])){
-    $email = $_POST['email'];
-    $password = $_POST['password'];
-}
-
-if($email != '' && $password != ''){
-    $sql = "SELECT * FROM users WHERE email = '$email' AND password = '$password'";
-    $res = mysqli_query($conn, $sql);
-    if(mysqli_num_rows($res) > 0){
-        session_start();
-        $_SESSION['email'] = $email;
-        header("location: dashboard.php");
-    } else {
-        echo "<script>alert('Invalid email or password');</script>";
-    }
-}
+include "server.php";
 ?>
 <!DOCTYPE html>
-<html lang="en">
-<<<<<<< HEAD
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Task Manager - Login</title>
-=======
-<head>   
+<html lang="en">  
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager - Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
->>>>>>> b12633bce7cead9def9dd0a53304df52418b7283
+    <style>
+    .error {
+        color: red;
+        background: #fdd;
+        border: 1px solid red;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+    }
+    </style>
+
 </head>
 <!-- login and register page -->
 <body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-purple-50">
@@ -50,6 +34,7 @@ if($email != '' && $password != ''){
 
        <div id="loginForm">
         <form action="#" method="POST" class="space-y-4">
+            <?php include('errors.php') ?>
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
                 <input type="email" id="email" name="email" placeholder="Enter your email"
@@ -69,30 +54,30 @@ if($email != '' && $password != ''){
 
        </div>
         <div id="registerForm" class="hidden">
-            <label for="email" class="block text-sm font-medium text-gray-700 p-2">Full Name</label>
-            <input type="text" placeholder="Full Name"
-                class="w-full p-2 mb-3 border rounded-lg focus:border-blue-500  focus:outline-none">
-            <label for="email" class="block text-sm font-medium text-gray-700 p-2">Email Address</label>
+            <form action="#" method="POST" class="space-y-4">
 
-            <input type="email" placeholder="Email"
-                class="w-full p-2 mb-3 border rounded-lg focus:border-blue-500  focus:outline-none">
-            <label for="password" class="block text-sm font-medium text-gray-700 p-2">Password</label>
-            <input type="password" placeholder="Password"
-                class="w-full p-2 mb-3 border rounded-lg focus:border-blue-500  focus:outline-none">
-            <label for="email" class="block text-sm font-medium text-gray-700 p-2">Role</label>
-            <select class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 
-                 text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none">
-                <option class="font-bold">Team Member</option>
-                <option class="font-bold">Manager</option>
-            </select>
+                <?php include('errors.php'); ?>
+                <label for="email" class="block text-sm font-medium text-gray-700 p-2">Full Name</label>
+                <input type="text" placeholder="Full Name"
+                class="w-full p-2 mb-3 border rounded-lg focus:border-blue-500  focus:outline-none" name="full-name">
+                <label for="email" class="block text-sm font-medium text-gray-700 p-2">Email Address</label>
 
-
-            <button class="w-full mt-2 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Create Account</button>
-            <p> Already have an account ? <a href="login.php"> Sign in</a></p>
+                <input type="email" placeholder="Email"
+                class="w-full p-2 mb-3 border rounded-lg focus:border-blue-500  focus:outline-none" name="email">
+                <label for="password" class="block text-sm font-medium text-gray-700 p-2">Password</label>
+                <input type="password" placeholder="Password"
+                class="w-full p-2 mb-3 border rounded-lg focus:border-blue-500  focus:outline-none" name="password">
+                <label for="email" class="block text-sm font-medium text-gray-700 p-2">Role</label>
+                <select class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 
+                 text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none" name="role">
+                    <option class="font-bold">Team Member</option>
+                    <option class="font-bold">Manager</option>
+                </select>
+                <button class="w-full mt-2 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600" name="register">Create Account</button></div>
+            </form>
         </div>
-    </div>
-    <script src="./assets/login.js"></script>
+        <script src="./assets/login.js"></script>
 
-</body>
+    </body>
 </html>
 
