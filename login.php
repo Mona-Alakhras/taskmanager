@@ -1,6 +1,7 @@
 <?php
 include "server.php";
 ?>
+
 <!DOCTYPE html>
 <html lang="en">  
     <meta charset="UTF-8" />
@@ -47,7 +48,7 @@ include "server.php";
                     class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:border-blue-500 " />
             </div>
         
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg shadow">
+            <button type="submit" name="login" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg shadow">
                 Sign In
             </button>
         </form>
@@ -70,8 +71,8 @@ include "server.php";
                 <label for="email" class="block text-sm font-medium text-gray-700 p-2">Role</label>
                 <select class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 
                  text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none" name="role">
-                    <option class="font-bold">Team Member</option>
-                    <option class="font-bold">Manager</option>
+                    <option value="member">Team Member</option>
+                    <option value="manager">Manager</option>
                 </select>
                 <button class="w-full mt-2 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600" name="register">Create Account</button></div>
             </form>

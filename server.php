@@ -1,14 +1,14 @@
 <?php
+session_start();
 include 'config.php';
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
 
 $full_name = '';
 $email_address ='';
 $password = '';
 $role = '';
 $errors = array();
+$login_errors = array();
+
 
 if(isset($_POST['register'])){
     $full_name = mysqli_real_escape_string($conn , $_POST['full-name']);
@@ -20,6 +20,13 @@ if(isset($_POST['register'])){
     if(empty($email_address)){array_push($errors , "email address is required");}
     if(empty($password)){array_push($errors , "password is required");}
     if(empty($role)){array_push($errors , "role is required");}
+
+    #check if the email already exists
+    $check_email = "SELECT * FROM users WHERE email='$email_address' LIMIT 1";
+    $res_email = mysqli_query($conn, $check_email);
+    if(mysqli_num_rows($res_email) > 0){
+        array_push($errors, "Email already exists");
+    }
 
     if(count($errors) == 0){
         $password = password_hash($password, PASSWORD_DEFAULT);
@@ -42,6 +49,7 @@ if(isset($_POST['register'])){
     }
     
 }
+
 if(isset($_POST['login'])){
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = $_POST['password'];
@@ -52,6 +60,10 @@ if(isset($_POST['login'])){
     if(count($login_errors) == 0){
     $sql = "SELECT * FROM users WHERE email = '$email'";
     $res = mysqli_query($conn, $sql);
+
+    if(!$res){
+    die("Query Error: " . mysqli_error($conn));
+    }
 
     if(mysqli_num_rows($res) > 0){
         $user = mysqli_fetch_assoc($res);
