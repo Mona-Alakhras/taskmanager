@@ -5,12 +5,20 @@ if(!isset($_SESSION['email']) || $_SESSION['role'] != 'manager'){
     header('Location: ../login.php'); 
     exit();
 }
+#عرض كل مهمة حسب حالتها في dashboard 
+$totalTasksQuery = mysqli_query($conn, "SELECT COUNT(*) as total FROM tasks");
+$totalTasks = mysqli_fetch_assoc($totalTasksQuery)['total'];
 
-$totalTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM tasks"))['total'] ?? 0;
-$completedTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as completed FROM tasks WHERE status='Completed'"))['completed'] ?? 0;
-$inProgressTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as in_progress FROM tasks WHERE status='In Progress'"))['in_progress'] ?? 0;
-$pendingTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as pending FROM tasks WHERE status='Pending'"))['pending'] ?? 0;
+$inProgressQuery = mysqli_query($conn, "SELECT COUNT(*) as in_Progress FROM tasks WHERE status='In Progress'");
+$inProgressTasks = mysqli_fetch_assoc($inProgressQuery)['in_Progress'];
 
+$completedQuery = mysqli_query($conn, "SELECT COUNT(*) as completed FROM tasks WHERE status='Completed'");
+$completedTasks = mysqli_fetch_assoc($completedQuery)['completed'];
+
+$pendingQuery = mysqli_query($conn, "SELECT COUNT(*) as pending FROM tasks WHERE status='Pending'");
+$pendingTasks = mysqli_fetch_assoc($pendingQuery)['pending'];
+
+$tasksQuery = mysqli_query($conn, "SELECT * FROM tasks");
 ?>
 
 
@@ -19,7 +27,7 @@ $pendingTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as pendi
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Task Manager</title>
+    <title>Manager Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <!-- Dashboard (Task Manager) -->
@@ -114,7 +122,7 @@ $pendingTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as pendi
     <div class="max-w-6xl mx-auto mt-6 bg-white shadow rounded-lg p-6">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-lg font-semibold">Team Tasks</h2>
-            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">+ Add New Task</button>
+            <button id="openTaskForm" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">+ Add New Task</button>
         </div>
 
         <div class="overflow-x-auto">
@@ -136,22 +144,18 @@ $pendingTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as pendi
 
     <!-- Add new taske -->
 
-    <div class="bg-white h-[77%] shadow-lg rounded-xl p-5 w-full max-w-md absolute top-[50%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden ">
-    
+    <div id= "taskForm" class="bg-white h-[77%] shadow-lg rounded-xl p-5 w-full max-w-md absolute top-[50%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden ">
         <h1 class="text-2xl font-semibold mb-1">Create New Task</h1>  
-          <!- icon x-  -->
-    
-        <div id="" >
-            <form action="#" method="POST" class="space-y-4">
+        <form action="add_tasks.php" method="POST" class="space-y-4">
                 <div>
                     <label for="input" class="block text-sm font-medium text-gray-700">Task Title *</label>
-                    <input type="text" id="" name="" placeholder="Enter Task Title"
+                    <input type="text" id="title" name="title" placeholder="Enter Task Title"
                         class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1 shadow-sm focus:outline-none focus:border-blue-500  " />
                 </div>
     
                 <div>
                     <label for="text" class="block text-sm font-medium text-gray-700 mb-1">Discription</label>
-                    <textarea name="" id="" placeholder="Enter task discription" class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1 shadow-sm focus:outline-none focus:border-blue-500 "></textarea>
+                    <textarea name="description"  placeholder="Enter task discription" class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1 shadow-sm focus:outline-none focus:border-blue-500 "></textarea>
                     <br>
                     <span class="text-sm text-gray-500">0/500 characters</span>
                 </div>
@@ -186,16 +190,14 @@ $pendingTasks = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as pendi
             </div>
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-700 p-2">Due Date *</label>
-                <input type="date" name="" id="" class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1 text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none">
+                <input type="date" name="due_date" class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1 text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none">
             </div>
             <div class="flex gap-3 ">
-                <button class=" w-1/2 bg-blue-600 text-white px-2 py-1 rounded-lg hover:bg-blue-700">Cancel</button>
-
-                <button class="w-1/2  bg-blue-600 text-white px-2 py-1 rounded-lg hover:bg-blue-700">Create Task</button>
+                <button type="button" id="cancelBtn" class=" w-1/2 bg-blue-600 text-white px-2 py-1 rounded-lg hover:bg-blue-700">Cancel</button>
+                <button type="submit"  class="w-1/2  bg-blue-600 text-white px-2 py-1 rounded-lg hover:bg-blue-700">Create Task</button>
             </div>
             </form>
     
-        </div>
     </div>
     <script src="./assets/dashbord.js"></script>
 </body>
