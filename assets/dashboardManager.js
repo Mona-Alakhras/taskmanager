@@ -88,7 +88,15 @@ function renderTasks() {
           <p class="font-medium">${task.title}</p>
           <p class="text-gray-500 text-xs">${task.description}</p>
         </td>
-        <td class="p-4">${task.assignedTo}</td>
+        <td class="p-4 flex items-center gap-2 ">
+         <div class="bg-blue-200 text-blue-600 p-2 rounded-full">
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                    stroke-linejoin="round" height="20px" width="20px" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path>
+                    <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path>
+                </svg>
+            </div>
+        ${task.assignedTo}</td>
         <td class="p-4">
           <span class="
             px-2 py-1 rounded text-xs font-medium

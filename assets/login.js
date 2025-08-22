@@ -10,7 +10,7 @@ loginTab.addEventListener("click", () => {
     loginTab.classList.add("bg-white", "text-blue-600");
     loginTab.classList.remove("text-gray-500");
 
-    registerTab.classList.add("text-gray-700");
+    registerTab.classList.add("text-gray-500");
     registerTab.classList.remove("bg-white", "text-blue-600");
 });
 
