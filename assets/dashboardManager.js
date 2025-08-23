@@ -136,21 +136,51 @@ function renderTasks() {
 renderTasks();
 
 //_______________________add task in form______________________
+
 document.getElementById("addTaskBtn").addEventListener("click", () => {
+    const fields = [
+        document.getElementById("taskTitle"),
+        document.getElementById("taskDescription"),
+        document.getElementById("taskAssigned"),
+        document.getElementById("taskStatus"),
+        document.getElementById("taskPriority"),
+        document.getElementById("taskDueDate"),
+    ];
+
+    let isValid = true;
+
+    fields.forEach((field) => {
+        if (!field.value.trim()) {
+            field.classList.add("border", "border-red-500");
+            isValid = false;
+        } else {
+            field.classList.remove("border", "border-red-500");
+        }
+    });
+
+    if (!isValid) {
+        alert("⚠️ Please fill in all required fields.");
+        return;
+    }
+
     const newTask = {
         id: tasks.length + 1, // auto id
-        title: document.getElementById("taskTitle").value,
-        description: document.getElementById("taskDescription").value,
-        assignedTo: document.getElementById("taskAssigned").value,
-        status: document.getElementById("taskStatus").value,
-        priority: document.getElementById("taskPriority").value,
-        dueDate: document.getElementById("taskDueDate").value,
-        overdue: new Date(document.getElementById("taskDueDate").value) < new Date(),
+        title: fields[0].value.trim(),
+        description: fields[1].value.trim(),
+        assignedTo: fields[2].value.trim(),
+        status: fields[3].value.trim(),
+        priority: fields[4].value.trim(),
+        dueDate: fields[5].value,
+        overdue: new Date(fields[5].value) < new Date(),
     };
+
     tasks.push(newTask);
     renderTasks();
+
     windowAddTask.classList.add("hidden");
     overlay.classList.add("hidden");
+
+    fields.forEach((field) => (field.value = ""));
 });
 
 // __________________________________remove task_____________________________________
@@ -232,5 +262,20 @@ saveEditBtn.addEventListener("click", () => {
         overlay.classList.add("hidden");
         editingTaskId = null;
         renderTasks();
+    }
+});
+
+//counter
+const taskDescription = document.getElementById("taskDescription");
+const descCounter = document.getElementById("descCounter");
+
+taskDescription.addEventListener("input", () => {
+    const length = taskDescription.value.length;
+    descCounter.textContent = `${length} / 500`;
+
+    if (length >= 500) {
+        descCounter.classList.add("text-red-500");
+    } else {
+        descCounter.classList.remove("text-red-500");
     }
 });

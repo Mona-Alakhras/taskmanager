@@ -6,7 +6,7 @@ const tasks = [
         description: "Create wireframes and mockups",
         assignedTo: "john.doe@team.com",
         status: "In Progress",
-        priority: "High",
+        priority: "Low",
         dueDate: "2024-01-25",
         overdue: true,
     },
@@ -110,6 +110,7 @@ function displayTaskeMember(filteredTasks = tasks) {
     });
     updateStats();
 }
+//
 
 // filtter taske display status
 const taskFilterBtn = document.getElementById("taskFilter");
@@ -165,7 +166,7 @@ function updateStatus(id, newStatus) {
         displayTaskeMember(tasks.filter((t) => t.status === currentFilter));
     }
 
-    displayStatus(); // ✅ تحديث الأزرار + العدادات
+    displayStatus(); 
 }
 
 displayStatus();

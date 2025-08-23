@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
+<!-- dashboard member -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen">
+<body id="dashboardSection" class="bg-gray-100 min-h-screen">
     <!-- Navbar -->
     <nav class="bg-white shadow px-6 py-4 flex justify-between items-center">
        <div class="flex items-center gap-4">
@@ -49,7 +49,7 @@
                         </path>
                     </svg>
                 </div>
-                <button class="text-black hover:underline">Logout</button>
+                <button class="text-black hover:underline"><a href="index.html"> Logout </a></button>
             </div>
         </div>
     </nav>

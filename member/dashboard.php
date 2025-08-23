@@ -1,4 +1,3 @@
-<!-- dashboard manager -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +51,7 @@
                         </path>
                     </svg>
                 </div>
-                <button class="text-black hover:underline">Logout</button>
+                <button  class="text-black hover:underline"> <a href="index.html"> Logout</a> </button>
                </div>
             </div>
         </div>
@@ -130,7 +129,7 @@
     <div class="max-w-6xl mx-auto mt-6 bg-white shadow rounded-lg p-6">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-lg font-semibold">Team Tasks</h2>
-            <button id="btnAddTask" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">+ Add New Task</button>
+            <button type="submit" id="btnAddTask" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">+ Add New Task</button>
         </div>
 
         <div class="overflow-x-auto">
@@ -155,7 +154,7 @@
     <div id="windowAddTask" class="bg-white z-50 shadow-lg rounded-xl p-5 w-full max-w-md absolute top-[50%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden ">
     
         <div class="flex justify-between m-2 ">
-            <h1 class="text-2xl font-semibold mb-1">Create New Task</h1>
+            <button type="submit" class="text-2xl font-semibold mb-1">Create New Task</button>
             <svg id="closeWindowAddTask" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="20px" width="20px"
                 xmlns="http://www.w3.org/2000/svg">
                 <path
@@ -167,15 +166,15 @@
             <form  id="addtaskForm" action="#" method="POST" class="space-y-4">
                 <div>
                     <label for="input" class="block text-sm font-medium text-gray-700">Task Title *</label>
-                    <input type="text" id="taskTitle" name="" placeholder="Enter Task Title"
+                    <input type="text" id="taskTitle" name="" placeholder="Enter Task Title" required
                         class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1 shadow-sm focus:outline-none focus:border-blue-500  " />
                 </div>
     
                 <div>
                     <label for="text" class="block text-sm font-medium text-gray-700 mb-1">Discription</label>
-                    <textarea name="" id="taskDescription" placeholder="Enter task discription" class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1 shadow-sm focus:outline-none focus:border-blue-500 "></textarea>
+                    <textarea required name="" id="taskDescription" placeholder="Enter task discription" class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1 shadow-sm focus:outline-none focus:border-blue-500 "></textarea>
                     <br>
-                    <span class="text-sm text-gray-500">0/500 characters</span>
+                    <span id="descCounter" class="text-sm text-gray-500">0/500 characters</span>
                 </div>
 
                <div>
@@ -208,7 +207,7 @@
             </div>
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-700 p-2">Due Date *</label>
-                <input type="date" name="" id="taskDueDate" class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1 text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none">
+                <input type="date" name="" id="taskDueDate" required class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1 text-gray-700 shadow-sm focus:border-blue-500  focus:outline-none">
             </div>
             <div class="flex gap-3 ">
                 <button id="cancelBtn" type="button" class=" w-1/2 bg-blue-600 text-white px-2 py-1 rounded-lg hover:bg-blue-700">Cancel</button>
